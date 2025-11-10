@@ -13,17 +13,46 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "supportsBackgroundAudio": true,
+      "backgroundColor": "#000000",
+      "requireFullScreen": true
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "RECORD_AUDIO",
+        "FOREGROUND_SERVICE",
+        "WAKE_LOCK",
+        "VIBRATE"
+      ],
+      "useNextNotificationsApi": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-audio",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#ff4d4d",
+          "sounds": [
+            "./assets/audio/classic_alarm.mp3",
+            "./assets/audio/digital_beep.mp3", 
+            "./assets/audio/morning_bell.mp3",
+            "./assets/audio/soft_chime.mp3"
+          ]
+        }
+      ],
+      [
+        "expo-background-fetch"
+      ]
+    ]
   }
 }
